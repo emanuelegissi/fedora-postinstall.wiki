@@ -18,14 +18,37 @@ ntlm auth = ntlmv1-permitted
 
 smb://FS2/firma__digitale/
 
+## Installa ArubaSign
 
+Download da [Aruba](https://updatesfirma.aruba.it/downloads/ArubaSign-latest-LINUX.tar.bz2)
 
-Create a toolbox container:
-`toolbox create arubasign`
+Estrai e muovi dentro `/home/egissi/.local/share/`
 
-Enter it:
-`toolbox enter arubasign` 
+Crea un container toolbox con immagine Ubuntu:
+`toolbox create --image quay.io/toolbx-images/ubuntu-toolbox:22.04 arubasign`
 
+Entra dentro e installa Java, SWT ed il gestore delle carte:
+```bash
+toolbox enter arubasign
+sudo apt update
+sudo apt upgrade
+sudo apt install default-jdk libswt* pcsc-tools
+```
 
-`sudo dnf install eclipse-swt java-latest-openjdk`
- 
+In Fedora corrisponderebbe a:
+`sudo dnf install java-latest-openjdk eclipse-swt pcsc-tools`
+
+Poi lancia lo script installazione 
+
+Crea il file `ArubaSign.desktop` dentro `/home/egissi/.local/applications/` e inserisci:
+```
+[Desktop Entry]
+Version=1.0
+Name=ArubaSign
+Comment=Aruba Firma Digitale
+Exec=toolbox run -c arubasign /home/egissi/.local/share/ArubaSign-latest-LINUX/ArubaSign-23.0.1/users/apps/arubasign.bat
+Icon=/home/egissi/.local/share/ArubaSign-latest-LINUX/ArubaSign-23.0.1/users/apps/ico.png
+Terminal=false
+Type=Application
+Categories=Utility
+```
