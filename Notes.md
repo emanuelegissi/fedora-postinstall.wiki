@@ -1,3 +1,8 @@
+## Installa estensioni Gnome
+
+AppIndicator
+Caffeine
+
 ## VSCode
 
 Extensions:
