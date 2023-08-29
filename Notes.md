@@ -1,3 +1,9 @@
+## VSCode
+
+Extensions:
+Python
+Black Formatter
+
 ## Configura SMB1
 
 Aggiungi in [global] del file di configurazione /etc/samba/smb.conf:
