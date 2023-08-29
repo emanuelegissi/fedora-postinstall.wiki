@@ -3,7 +3,9 @@
 Aggiungi in [global] del file di configurazione /etc/samba/smb.conf:
 ```
 # Allow SMB1
-min protocol = NT1
+client min protocol = NT1
+server min protocol = NT1
+ntlm auth = ntlmv1-permitted
 ```
 
 
