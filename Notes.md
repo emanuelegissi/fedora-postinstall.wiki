@@ -1,7 +1,9 @@
 ## VSCode
 
 Extensions:
+
 Python
+
 Black Formatter
 
 ## Configura SMB1
@@ -54,4 +56,46 @@ Icon=/home/egissi/.local/share/ArubaSign-latest-LINUX/ArubaSign-23.0.1/users/app
 Terminal=false
 Type=Application
 Categories=Utility
+```
+
+ArubaSign ha bisogno di X11 per riconoscere il trascinamento dei files da firmare.
+
+## FDS
+
+Scarica FDS da [link](https://github.com/firemodels/test_bundles/releases/tag/FDS_TEST)
+
+Installa FDS in `/home/egissi/.local/share/FDS`
+
+Crea in `/home/egissi/.bashrc.d/` i seguenti files.
+
+`fds.bashrc`:
+
+```
+if [ -f /run/.toolboxenv ]; then
+    source /run/.containerenv
+    if [[ $name = "fds" ]]; then
+
+        ulimit -s unlimited
+        ulimit -v unlimited
+
+        source /home/egissi/.local/share/FDS/bin/FDS6VARS.sh
+        source /home/egissi/.local/share/FDS/bin/SMV6VARS.sh
+        export OMP_NUM_THREADS=1
+
+        #export I_MPI_SHM_LMT=shm
+        #export FI_LOG_LEVEL=debug
+        #export FI_PROVIDER=tcp
+
+        #alias fds_git='/home/egissi/github/firemodels/fds/Build/mpi_gnu_linux_64/fds_mpi_gnu_linux_64'
+        #alias fds_db_git='/home/egissi/github/firemodels/fds/Build/mpi_gnu_linux_64_db/fds_mpi_gnu_linux_64_db'
+
+        alias clean_fds='rm *end *smv *q *csv *err *out *sz *s3d *bf *sf *prt5 *txt *sb *log *slog *sinfo *binfo *ge *ini *be *~'
+        #alias clean_make='rm *o *mod *~'
+
+    fi
+fi
+```
+
+
+```
 ```
