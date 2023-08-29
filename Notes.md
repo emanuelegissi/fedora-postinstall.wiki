@@ -8,6 +8,11 @@ server min protocol = NT1
 ntlm auth = ntlmv1-permitted
 ```
 
+##
+
+smb://FS2/firma__digitale/
+
+
 
 Create a toolbox container:
 `toolbox create arubasign`
