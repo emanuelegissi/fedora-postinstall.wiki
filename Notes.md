@@ -1,7 +1,10 @@
 ## Installa estensioni Gnome
 
 AppIndicator
+
 Caffeine
+
+Proxy switcher
 
 ## VSCode
 
