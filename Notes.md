@@ -62,13 +62,13 @@ ArubaSign ha bisogno di X11 per riconoscere il trascinamento dei files da firmar
 
 ## FDS
 
+Crea un toolbox chiamato `fds`
+
 Scarica FDS da [link](https://github.com/firemodels/test_bundles/releases/tag/FDS_TEST)
 
 Installa FDS in `/home/egissi/.local/share/FDS`
 
-Crea in `/home/egissi/.bashrc.d/` i seguenti files.
-
-`fds.bashrc`:
+Crea in `/home/egissi/.bashrc.d/` il file `fds.bashrc`:
 
 ```
 if [ -f /run/.toolboxenv ]; then
@@ -96,6 +96,21 @@ if [ -f /run/.toolboxenv ]; then
 fi
 ```
 
+Entra nel toolbox `fds`: `toolbox enter fds`
+
+Installa le librerie che servono per Smokeview:
+`sudo dnf install
+
+## Flatpak aliases
 
 ```
+qgis() {
+    flatpak run org.qgis.qgis "$@"
+}
+export -f qgis
+
+qgis_process() {
+    flatpak run --command=qgis_process org.qgis.qgis "$@"
+}
+export -f qgis_process
 ```
