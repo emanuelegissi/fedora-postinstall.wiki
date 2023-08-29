@@ -14,7 +14,7 @@ server min protocol = NT1
 ntlm auth = ntlmv1-permitted
 ```
 
-##
+## Percorso firma digitale Genova
 
 smb://FS2/firma__digitale/
 
@@ -22,7 +22,7 @@ smb://FS2/firma__digitale/
 
 Download da [Aruba](https://updatesfirma.aruba.it/downloads/ArubaSign-latest-LINUX.tar.bz2)
 
-Estrai e muovi dentro `/home/egissi/.local/share/`
+Estrai il file zip e muovi il risultato dentro `/home/egissi/.local/share/`
 
 Crea un container toolbox con immagine Ubuntu:
 `toolbox create --image quay.io/toolbx-images/ubuntu-toolbox:22.04 arubasign`
@@ -38,7 +38,10 @@ sudo apt install default-jdk libswt* pcsc-tools
 In Fedora corrisponderebbe a:
 `sudo dnf install java-latest-openjdk eclipse-swt pcsc-tools`
 
-Poi lancia lo script installazione 
+Poi lancia lo script installazione da dentro il toolbox:
+`/home/egissi/.local/share/ArubaSign-latest-LINUX/ArubaSign-23.0.1/users/install.sh`
+
+Cancella il file `ArubaSign.desktop` da `/home/egissi/Scrivania/`
 
 Crea il file `ArubaSign.desktop` dentro `/home/egissi/.local/applications/` e inserisci:
 ```
