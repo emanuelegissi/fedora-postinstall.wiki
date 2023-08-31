@@ -79,9 +79,9 @@ Crea i seguenti script bash chiamati rispettivamente `jsignpdf` e `crtmgr` bash 
 
 e rendili eseguibili.
 
-Ora puoi lanciare i programmi installati con `jsignpdf` e `crtmgr`.
+Nel toolbox puoi lanciare i programmi installati con `jsignpdf` e `crtmgr`.
 
-Ora esci dal toolbox e crea i seguenti file `.desktop`:
+Poi esci dal toolbox e crea i seguenti file `.desktop`:
 
 ```
 [Desktop Entry]
