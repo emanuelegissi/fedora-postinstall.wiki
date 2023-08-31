@@ -30,7 +30,7 @@ smb://FS2/firma__digitale/
 
 ## Install JSignPDF
 
-Crea toolbox ed entraci:
+Crea una toolbox ed entraci:
 ```
 toolbox create jsignpdf
 toolbox enter jsignpdf
@@ -42,9 +42,9 @@ Nel toolbox installa i pacchetti:
 Scarica jsignpdf dal [repo github](https://github.com/intoolswetrust/jsignpdf).
 
 Estrai il file zip nella directory:
-`~/.local/share/`
+`~/.local/share/jsignpdf/`
 
-Dentro la directory di installazione, nel file di configurazione `conf/conf.properties` scrivi:
+Dentro la directory appena creata, nel file di configurazione `conf/conf.properties` scrivi:
 
 ```
 pkcs11config.path=conf/pkcs11.cfg
@@ -57,8 +57,41 @@ name=jsignpdf
 library=/usr/lib/bit4id/libbit4xpki.so
 ```
 
+Poi scarica il driver del lettore Bit4id `libbit4xpki` da:
+https://ca.arubapec.it/downloads/MU_LINUX.zip
 
+oppure da: 
+https://postecert.poste.it/firma/download/libreria-linux-amd64-rpm.zip
 
+Estrai ed installa il pacchetto rpm per Linux a 64 bit.
+
+Ora crea i `.desktop` files:
+
+```
+[Desktop Entry]
+Version=1.0
+Name=Bit4id PKI Manager
+Type=Application
+Terminal=false
+Exec=toolbox run --container jsignpdf /usr/share/bit4id/x/bit4pin.sh
+Name[en_US]=Bit4id PKI Manager
+Icon=/home/egissi/.local/share/jsignpdf/icons/bit4pin.png
+```
+
+```
+[Desktop Entry]
+Version=1.0
+Name=JSignPdf
+Type=Application
+Terminal=false
+Exec=toolbox run --container jsignpdf /home/egissi/.local/share/jsignpdf/jsignpdf-2.2.2/jsignpdf.sh
+Name[en_US]=Bit4id PKI Manager
+Icon=/home/egissi/.local/share/jsignpdf/icons/bit4pin.png
+```
+
+```
+
+```
 
 ## Installa ArubaSign
 
