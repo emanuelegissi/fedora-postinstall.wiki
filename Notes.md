@@ -116,6 +116,7 @@ ldd ~/.local/share/FDS/smvbin/smokeview
 dnf whatprovides libGLU.so.1 libGL.so.1
 ```
 
+A questo punto `fds` e `smokeview` dovrebbero funzionare nel toolbox.
 
 ## Flatpak aliases
 
@@ -130,3 +131,10 @@ qgis_process() {
 }
 export -f qgis_process
 ```
+
+### Installazione con `dnf`
+
+gnome-tweaks: non esiste il flatpak?
+
+gnome-boxes: altimenti non funziona la redirezione dell'usb
+
