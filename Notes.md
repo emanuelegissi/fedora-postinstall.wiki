@@ -90,18 +90,16 @@ Name=JSignPdf
 Type=Application
 Terminal=false
 Exec=toolbox run --container jsignpdf jsignpdf
-Name[en_US]=JSignPDF
 Icon=text-x-script
 ```
 
 ```
 [Desktop Entry]
 Version=1.0
-Name=JSignPdf
+Name=Bit4id PKI Manager
 Type=Application
 Terminal=false
 Exec=toolbox run --container jsignpdf crtmgr
-Name[en_US]=Bit4id PKI Manager
 Icon=text-x-script
 ```
 
