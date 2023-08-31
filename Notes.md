@@ -28,6 +28,38 @@ ntlm auth = ntlmv1-permitted
 
 smb://FS2/firma__digitale/
 
+## Install JSignPDF
+
+Crea toolbox ed entraci:
+```
+toolbox create jsignpdf
+toolbox enter jsignpdf
+```
+
+Nel toolbox installa i pacchetti:
+`sudo dnf install java-17-openjdk pcsc-tools`
+
+Scarica jsignpdf dal [repo github](https://github.com/intoolswetrust/jsignpdf).
+
+Estrai il file zip nella directory:
+`~/.local/share/`
+
+Dentro la directory di installazione, nel file di configurazione `conf/conf.properties` scrivi:
+
+```
+pkcs11config.path=conf/pkcs11.cfg
+```
+
+nel file `conf/pkcs11.cfg` scrivi:
+
+```
+name=jsignpdf
+library=/usr/lib/bit4id/libbit4xpki.so
+```
+
+
+
+
 ## Installa ArubaSign
 
 Download da [Aruba](https://updatesfirma.aruba.it/downloads/ArubaSign-latest-LINUX.tar.bz2)
@@ -44,6 +76,9 @@ sudo apt update
 sudo apt upgrade
 sudo apt install default-jdk libswt* pcscd libpcsclite1 pcsc-tools libccid python3
 ```
+
+Su Fedora installa:
+`sudo dnf install pcsc-tools pcsc-lite java-openjdk`
 
 In Fedora corrisponderebbe a:
 `sudo dnf install java-latest-openjdk eclipse-swt pcsc-tools`
