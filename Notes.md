@@ -41,8 +41,8 @@ Nel toolbox installa i pacchetti:
 
 Scarica jsignpdf dal [repo github](https://github.com/intoolswetrust/jsignpdf).
 
-Estrai il file zip nella directory:
-`~/.local/share/jsignpdf/`
+Estrai il file zip e copialo nella directory:
+`/usr/share/jsignpdf-2.2.2`
 
 Dentro la directory appena creata, nel file di configurazione `conf/conf.properties` scrivi:
 
@@ -65,17 +65,33 @@ https://postecert.poste.it/firma/download/libreria-linux-amd64-rpm.zip
 
 Estrai ed installa il pacchetto rpm per Linux a 64 bit.
 
-Ora crea i `.desktop` files:
+Crea i seguenti script bash chiamati rispettivamente `jsignpdf` e `crtmgr` bash in `/usr/bin`:
+
+```
+#!/usr/bin/env bash
+/usr/share/jsignpdf-2.2.2/jsignpdf.sh "$@"
+```
+
+```
+#!/usr/bin/env bash
+/usr/share/bit4id/x/pinmanager/bin/crtmgr.sh "$@"
+```
+
+e rendili eseguibili.
+
+Ora puoi lanciare i programmi installati con `jsignpdf` e `crtmgr`.
+
+Ora esci dal toolbox e crea i seguenti file `.desktop`:
 
 ```
 [Desktop Entry]
 Version=1.0
-Name=Bit4id PKI Manager
+Name=JSignPdf
 Type=Application
 Terminal=false
-Exec=toolbox run --container jsignpdf /usr/share/bit4id/x/bit4pin.sh
-Name[en_US]=Bit4id PKI Manager
-Icon=/home/egissi/.local/share/jsignpdf/icons/bit4pin.png
+Exec=toolbox run --container jsignpdf jsignpdf
+Name[en_US]=JSignPDF
+Icon=text-x-script
 ```
 
 ```
@@ -84,13 +100,9 @@ Version=1.0
 Name=JSignPdf
 Type=Application
 Terminal=false
-Exec=toolbox run --container jsignpdf /home/egissi/.local/share/jsignpdf/jsignpdf-2.2.2/jsignpdf.sh
+Exec=toolbox run --container jsignpdf crtmgr
 Name[en_US]=Bit4id PKI Manager
-Icon=/home/egissi/.local/share/jsignpdf/icons/bit4pin.png
-```
-
-```
-
+Icon=text-x-script
 ```
 
 ## Installa ArubaSign
