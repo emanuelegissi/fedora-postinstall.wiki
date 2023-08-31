@@ -107,11 +107,14 @@ fi
 Entra nel toolbox `fds`: `toolbox enter fds`
 
 Installa le librerie che servono per Smokeview:
-`sudo dnf install mesa-libGLU
+`sudo dnf install libglvnd-glx mesa-libGLU`
 
-Per trovare i pacchetti giusti:
+Per trovare i pacchetti che contengono le librerie mancanti puoi usare:
 
-`dnf whatprovides libGLU.so.1`
+```
+ldd ~/.local/share/FDS/smvbin/smokeview
+dnf whatprovides libGLU.so.1 libGL.so.1
+```
 
 
 ## Flatpak aliases
