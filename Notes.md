@@ -42,7 +42,7 @@ Entra dentro e installa Java, SWT ed il gestore delle carte:
 toolbox enter arubasign
 sudo apt update
 sudo apt upgrade
-sudo apt install default-jdk libswt* pcsc-tools
+sudo apt install default-jdk libswt* pcscd libpcsclite1 pcsc-tools libccid
 ```
 
 In Fedora corrisponderebbe a:
