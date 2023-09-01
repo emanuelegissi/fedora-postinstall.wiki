@@ -4,9 +4,9 @@ Crea un toolbox chiamato `fds`
 
 Scarica FDS da [link](https://github.com/firemodels/test_bundles/releases/tag/FDS_TEST)
 
-Installa FDS in `/home/egissi/.local/share/FDS`
+Installa FDS in `/usr/local/bin/FDS/FDS6`
 
-Crea in `/home/egissi/.bashrc.d/` il file `fds.bashrc`:
+Crea in `/home/egissi/.bashrc.d/` il seguente file `fds.bashrc`:
 
 ```
 if [ -f /run/.toolboxenv ]; then
@@ -16,8 +16,9 @@ if [ -f /run/.toolboxenv ]; then
         ulimit -s unlimited
         ulimit -v unlimited
 
-        source /home/egissi/.local/share/FDS/bin/FDS6VARS.sh
-        source /home/egissi/.local/share/FDS/bin/SMV6VARS.sh
+	INSTALL_DIR="/usr/local/bin/FDS/FDS6"
+        source $INSTALL_DIR/bin/FDS6VARS.sh
+        source $INSTALL_DIR/bin/SMV6VARS.sh
         export OMP_NUM_THREADS=1
 
         #export I_MPI_SHM_LMT=shm
@@ -46,4 +47,4 @@ ldd ~/.local/share/FDS/smvbin/smokeview
 dnf whatprovides libGLU.so.1 libGL.so.1
 ```
 
-A questo punto `fds` e `smokeview` dovrebbero funzionare nel toolbox.
+A questo punto `fds` e `smokeview` dovrebbero funzionare solo nel toolbox.
