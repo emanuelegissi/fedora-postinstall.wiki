@@ -52,11 +52,19 @@ https://ca.arubapec.it/downloads/MU_LINUX.zip
 oppure da: 
 https://postecert.poste.it/firma/download/libreria-linux-amd64-rpm.zip
 
-Estrai ed installa il pacchetto per Linux a 64 bit.
+Estrai ed installa il pacchetto dei driver per Linux a 64 bit.
 
-Nel toolbox puoi lanciare i programmi installati con `jsignpdf` e `crtmgr`.
+Crea il seguente script bash `crtmgr` in `/usr/bin` e rendilo eseguibile:
 
-Poi esci dal toolbox e crea il seguente file `.desktop`:
+```
+#!/usr/bin/env bash
+cd /usr/share/bit4id/x/pinmanager/bin/
+./crtmgr.sh "$@"
+```
+
+Nel toolbox puoi lanciare i programmi installati con `GeniuSign` e `crtmgr`.
+
+Poi esci dal toolbox e crea i seguenti file `.desktop`:
 
 ```
 [Desktop Entry]
@@ -64,7 +72,17 @@ Version=1.0
 Name=GeniuSign
 Type=Application
 Terminal=false
-Exec=toolbox run --container geniusign geniusign
+Exec=toolbox run --container geniusign GeniuSign
+Icon=text-x-script
+```
+
+```
+[Desktop Entry]
+Version=1.0
+Name=Smartcard Manager
+Type=Application
+Terminal=false
+Exec=toolbox run --container geniusign crtmgr
 Icon=text-x-script
 ```
 
