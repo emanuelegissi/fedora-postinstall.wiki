@@ -28,6 +28,46 @@ ntlm auth = ntlmv1-permitted
 
 smb://FS2/firma__digitale/
 
+## Installa GeniuSign
+
+Crea una toolbox Ubuntu ed entraci:
+```
+toolbox create --image quay.io/toolbx-images/ubuntu-toolbox:22.04 geniusign
+toolbox create geniusign
+toolbox enter geniusign
+```
+
+Scarica il pacchetto deb di GeniuSign da:
+https://www.cybersecurityup.it/risorse/software-firma-digitale
+
+Nel toolbox installa i pacchetti:
+```
+sudo apt update
+sudo apt install geniusign_1.4.0_x86_64.deb libgtk2.0-0 gvfs
+```
+
+Scarica il driver del lettore Bit4id `libbit4xpki` da:
+https://ca.arubapec.it/downloads/MU_LINUX.zip
+
+oppure da: 
+https://postecert.poste.it/firma/download/libreria-linux-amd64-rpm.zip
+
+Estrai ed installa il pacchetto per Linux a 64 bit.
+
+Nel toolbox puoi lanciare i programmi installati con `jsignpdf` e `crtmgr`.
+
+Poi esci dal toolbox e crea il seguente file `.desktop`:
+
+```
+[Desktop Entry]
+Version=1.0
+Name=GeniuSign
+Type=Application
+Terminal=false
+Exec=toolbox run --container geniusign geniusign
+Icon=text-x-script
+```
+
 ## Install JSignPDF
 
 Crea una toolbox ed entraci:
@@ -74,7 +114,8 @@ Crea i seguenti script bash chiamati rispettivamente `jsignpdf` e `crtmgr` bash 
 
 ```
 #!/usr/bin/env bash
-/usr/share/bit4id/x/pinmanager/bin/crtmgr.sh "$@"
+cd /usr/share/bit4id/x/pinmanager/bin/
+./crtmgr.sh "$@"
 ```
 
 e rendili eseguibili.
