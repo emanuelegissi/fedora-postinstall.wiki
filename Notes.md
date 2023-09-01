@@ -37,6 +37,8 @@ toolbox create geniusign
 toolbox enter geniusign
 ```
 
+Per info, vedi: https://github.com/toolbx-images/images
+
 Scarica il pacchetto deb di GeniuSign da:
 https://www.cybersecurityup.it/risorse/software-firma-digitale
 
