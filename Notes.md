@@ -40,7 +40,9 @@ qgis_process() {
 export -f qgis_process
 ```
 
-### Installazione con `dnf`
+## Fedora Silverblue overlay
+
+NetworkManager-fortisslvpn-gnome: come fare altrimenti?
 
 gnome-tweaks: non esiste il flatpak?
 
