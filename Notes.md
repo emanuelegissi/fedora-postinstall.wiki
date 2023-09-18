@@ -48,3 +48,4 @@ gnome-tweaks: non esiste il flatpak?
 
 gnome-boxes: altimenti non funziona la redirezione dell'usb
 
+chirp: da toolbox non accede al dev
