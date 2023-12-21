@@ -58,7 +58,9 @@ Solo da riga di comando.
 
 con il file di configurazione così:
 
+```
 host = vpnext.dipvvf.it
 port = 443
 username = emanuele.gissi@dipvvf.it
 password = ...
+```
