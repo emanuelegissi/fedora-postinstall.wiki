@@ -49,3 +49,16 @@ gnome-tweaks: non esiste il flatpak?
 gnome-boxes: altimenti non funziona la redirezione dell'usb
 
 chirp: da toolbox non accede al dev
+
+# Connessione vpn dipvvf
+
+Solo da riga di comando.
+
+`$ sudo openfortivpn -c /etc/openfortivpn/config`
+
+con il file di configurazione così:
+
+host = vpnext.dipvvf.it
+port = 443
+username = emanuele.gissi@dipvvf.it
+password = ...
